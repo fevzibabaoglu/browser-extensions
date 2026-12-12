@@ -1,0 +1,5 @@
+# Every hidden root folder
+/.*/
+
+# MacOS
+.DS_Store
