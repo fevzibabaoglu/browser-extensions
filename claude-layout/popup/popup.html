@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Claude Layout</title>
+  <style>
+    :root { color-scheme: light dark; accent-color: #d97757; }
+    body { margin: 0; padding: 14px 16px; width: 240px; font: 13px/1.4 system-ui, sans-serif; }
+    .slider-heading { display: flex; justify-content: space-between; align-items: baseline; }
+    output { font-weight: 600; font-variant-numeric: tabular-nums; }
+    input[type="range"] { display: block; width: 100%; margin: 8px 0 0; }
+    hr { margin: 14px 0 12px; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+    .checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .checkbox-label input { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="slider-heading">
+    <label for="percent">Chat Width</label>
+    <output id="percent-value" for="percent">60%</output>
+  </div>
+  <input id="percent" type="range" min="20" max="100" step="1" value="60">
+  <hr>
+  <label class="checkbox-label">
+    <input id="table-fit" type="checkbox" checked>
+    Fit tables to the text width
+  </label>
+  <script src="../settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

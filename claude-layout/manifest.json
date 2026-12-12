@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Layout",
+  "version": "1.0.0",
+  "description": "Sizes claude.ai chats, files and claudeusercontent.com pages.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Claude Layout",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "css": ["content/claude.css"],
+      "js": ["settings.js", "content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://*.claudeusercontent.com/*"],
+      "css": ["content/usercontent.css"],
+      "js": ["settings.js", "content/content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

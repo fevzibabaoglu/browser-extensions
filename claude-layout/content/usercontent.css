@@ -1,0 +1,18 @@
+:root {
+  --cl-percent: 60;   /* used as default until overriden */
+  /* claude.ai shows these pages in an iframe, where vw is the iframe's width.
+     The browser window's width is passed in as --cl-window-width. */
+  --cl-content-width: calc(var(--cl-percent) * var(--cl-window-width, 100vw) / 100);
+}
+
+/* text column */
+[data-lfile-doc] {
+  --measure-base: var(--cl-content-width) !important;
+}
+
+/* fit tables to the text column */
+html:not([data-cl-table-fit="off"]) [data-lfile-doc] .ProseMirror .tableWrapper > table {
+  --cl-table-width: min(var(--measure), calc(100% - var(--table-out, 0px) + var(--table-rail, 0px)));
+  width: var(--cl-table-width) !important;
+  max-width: var(--cl-table-width) !important;
+}

@@ -1,0 +1,14 @@
+:root {
+  --cl-percent: 60;   /* used as default until overriden */
+  --cl-content-width: min(calc(var(--cl-percent) * 1vw), 100%);
+
+  /* claude.ai chat */
+  --transcript-width: var(--cl-content-width) !important;
+}
+
+/* MD and text files */
+#wiggle-file-content,
+div:has(> #markdown-artifact) {
+  max-width: var(--cl-content-width) !important;
+  margin-inline: auto !important;
+}
